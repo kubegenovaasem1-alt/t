@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Battle — Жюри</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#050816,#0b1026,#111b3b);
+    color:white;
+    padding:20px;
+    overflow-y:auto;
+}
+
+/* Фон */
+
+.bg{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(0,255,255,0.08);
+    filter:blur(10px);
+    animation:float 10s infinite ease-in-out;
+}
+
+.circle:nth-child(1){
+    width:220px;
+    height:220px;
+    top:10%;
+    left:10%;
+}
+
+.circle:nth-child(2){
+    width:300px;
+    height:300px;
+    bottom:10%;
+    right:10%;
+    animation-delay:2s;
+}
+
+.circle:nth-child(3){
+    width:160px;
+    height:160px;
+    top:55%;
+    left:70%;
+    animation-delay:4s;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-30px);}
+    100%{transform:translateY(0);}
+}
+
+/* Контейнер */
+
+.container{
+    position:relative;
+    z-index:2;
+    max-width:520px;
+    margin:auto;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(16px);
+    border-radius:28px;
+    padding:28px;
+    box-shadow:0 0 35px rgba(0,255,255,0.15);
+    animation:show 1s ease;
+}
+
+@keyframes show{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    text-align:center;
+    color:#00eaff;
+    margin-bottom:10px;
+    letter-spacing:2px;
+    font-size:34px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#cfd8ff;
+    margin-bottom:30px;
+}
+
+/* Карточки команд */
+
+.team{
+    background:rgba(255,255,255,0.05);
+    border-radius:22px;
+    padding:20px;
+    margin-bottom:20px;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.team:hover{
+    transform:scale(1.02);
+    box-shadow:0 0 20px rgba(0,255,255,0.12);
+}
+
+.team-name{
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.score{
+    font-size:42px;
+    color:#00ffd5;
+    margin-bottom:15px;
+}
+
+/* Кнопки */
+
+.buttons{
+    display:flex;
+    gap:12px;
+}
+
+button{
+    flex:1;
+    border:none;
+    border-radius:14px;
+    padding:14px;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.plus{
+    background:#00ffd5;
+    color:#00111a;
+}
+
+.minus{
+    background:#ff4d6d;
+    color:white;
+}
+
+/* Победитель */
+
+.winner{
+    margin-top:10px;
+    text-align:center;
+    padding:18px;
+    border-radius:18px;
+    background:rgba(0,255,213,0.12);
+    border:1px solid rgba(0,255,213,0.2);
+    font-size:22px;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{
+        box-shadow:0 0 0 rgba(0,255,213,0);
+    }
+    50%{
+        box-shadow:0 0 25px rgba(0,255,213,0.25);
+    }
+    100%{
+        box-shadow:0 0 0 rgba(0,255,213,0);
+    }
+}
+
+.footer{
+    text-align:center;
+    margin-top:18px;
+    color:#90a4d4;
+    font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+</div>
+
+<div class="container">
+
+    <h1>IT BATTLE</h1>
+    <div class="subtitle">Панель жюри ⚡</div>
+
+    <!-- Команда 1 -->
+    <div class="team">
+        <div class="team-name">Команда 1</div>
+
+        <div class="score" id="score1">0</div>
+
+        <div class="buttons">
+            <button class="plus" onclick="addPoint(1)">+</button>
+            <button class="minus" onclick="removePoint(1)">−</button>
+        </div>
+    </div>
+
+    <!-- Команда 2 -->
+    <div class="team">
+        <div class="team-name">Команда 2</div>
+
+        <div class="score" id="score2">0</div>
+
+        <div class="buttons">
+            <button class="plus" onclick="addPoint(2)">+</button>
+            <button class="minus" onclick="removePoint(2)">−</button>
+        </div>
+    </div>
+
+    <!-- Команда 3 -->
+    <div class="team">
+        <div class="team-name">Команда 3</div>
+
+        <div class="score" id="score3">0</div>
+
+        <div class="buttons">
+            <button class="plus" onclick="addPoint(3)">+</button>
+            <button class="minus" onclick="removePoint(3)">−</button>
+        </div>
+    </div>
+
+    <div class="winner" id="winner">
+        🏆 Пока нет лидера
+    </div>
+
+    <div class="footer">
+        IT Battle • Jury System
+    </div>
+
+</div>
+
+<script>
+
+let scores = [0,0,0];
+
+function addPoint(team){
+
+    scores[team-1]++;
+
+    updateScores();
+}
+
+function removePoint(team){
+
+    if(scores[team-1] > 0){
+        scores[team-1]--;
+    }
+
+    updateScores();
+}
+
+function updateScores(){
+
+    document.getElementById("score1").innerText = scores[0];
+    document.getElementById("score2").innerText = scores[1];
+    document.getElementById("score3").innerText = scores[2];
+
+    let maxScore = Math.max(...scores);
+
+    if(maxScore === 0){
+
+        document.getElementById("winner").innerText =
+        "🏆 Пока нет лидера";
+
+        return;
+    }
+
+    let leaders = [];
+
+    scores.forEach((score,index)=>{
+
+        if(score === maxScore){
+
+            leaders.push("Команда " + (index+1));
+        }
+
+    });
+
+    if(leaders.length > 1){
+
+        document.getElementById("winner").innerText =
+        "⚡ Ничья: " + leaders.join(", ");
+
+    } else {
+
+        document.getElementById("winner").innerText =
+        "🏆 Лидер: " + leaders[0];
+    }
+}
+
+</script>
+
+</body>
+</html>
